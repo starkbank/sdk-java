@@ -13,6 +13,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [Unreleased]
 ### Added
+- CostCenter resource with create, get, query, page, update and delete methods, and CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenter.Policy sub-resources
 - SplitProfile resource (put, get, query, page) and SplitProfile.Log (get, query, page)
 - VerifiedTransfer resource (create)
 - Deposit.Log.pdf method
