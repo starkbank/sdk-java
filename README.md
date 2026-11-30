@@ -34,6 +34,7 @@ is as easy as sending a text message to your client!
     - [Invoices](#create-invoices): Reconciled receivables (dynamic Pix QR Codes)
     - [DynamicBrcode](#create-dynamicbrcodes): Simplified reconciled receivables (dynamic Pix QR Codes)
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, manual Pix, etc)
+    - [FixedInvestments](#create-fixedinvestments): Apply your balance in a CDI-indexed digital fixed income product
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
@@ -1971,6 +1972,140 @@ transfers = VerifiedTransfer.create(transfers);
 for (VerifiedTransfer transfer : transfers) {
     System.out.println(transfer);
 }
+```
+
+## Create FixedInvestments
+
+You can apply your account balance in a CDI-indexed digital fixed income product by creating FixedInvestments.
+Investments can only be created on business days, from 10 AM to 4 PM, Brasília time (GMT-3), and the minimum amount is R$ 1,000.00.
+
+```java
+import com.starkbank.*;
+import java.util.List;
+import java.util.ArrayList;
+
+List<FixedInvestment> investments = new ArrayList<>();
+investments.add(new FixedInvestment(
+        100000L,
+        "deposit",
+        null,
+        new String[]{"reserve"}
+));
+
+investments = FixedInvestment.create(investments);
+
+for (FixedInvestment investment : investments) {
+    System.out.println(investment);
+}
+```
+
+## Query FixedInvestments
+
+You can query multiple FixedInvestments according to filters:
+
+```java
+import com.starkbank.*;
+import com.starkbank.utils.Generator;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("after", "2026-11-01");
+params.put("before", "2026-11-30");
+params.put("status", new String[]{"active", "voided"});
+params.put("limit", 10);
+Generator<FixedInvestment> investments = FixedInvestment.query(params);
+
+for (FixedInvestment investment : investments) {
+    System.out.println(investment);
+}
+```
+
+## Get a FixedInvestment
+
+After its creation, information on a FixedInvestment may be retrieved by its id:
+
+```java
+import com.starkbank.*;
+
+FixedInvestment investment = FixedInvestment.get("5747122364219392");
+
+System.out.println(investment);
+```
+
+## Withdraw from FixedInvestments
+
+You can withdraw from one or more FixedInvestments by setting the amount that remains in each of them. The difference is withdrawn.
+Send 0 to withdraw everything. A partial withdrawal must withdraw at least R$ 1,000.00 and leave at least R$ 1,000.00 in the investment.
+
+```java
+import com.starkbank.*;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayList;
+
+List<Map<String, Object>> withdrawals = new ArrayList<>();
+withdrawals.add(new HashMap<String, Object>() {{
+    put("id", "5747122364219392");
+    put("amount", 500000);
+}});
+withdrawals.add(new HashMap<String, Object>() {{
+    put("id", "4876029183098880");
+    put("amount", 0);
+}});
+
+List<FixedInvestment> investments = FixedInvestment.patch(withdrawals);
+
+for (FixedInvestment investment : investments) {
+    System.out.println(investment);
+}
+```
+
+## Get the FixedInvestment position
+
+You can get the consolidated position of your FixedInvestments between two dates. Both "after" and "before" are required:
+
+```java
+import com.starkbank.*;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("after", "2026-11-26");
+params.put("before", "2027-11-26");
+FixedInvestment.Position position = FixedInvestment.position(params);
+
+System.out.println(position);
+```
+
+## Query FixedInvestment logs
+
+Logs are pretty important to understand the life cycle of a FixedInvestment:
+
+```java
+import com.starkbank.*;
+import com.starkbank.utils.Generator;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("investmentIds", new String[]{"5747122364219392"});
+params.put("limit", 10);
+Generator<FixedInvestment.Log> logs = FixedInvestment.Log.query(params);
+
+for (FixedInvestment.Log log : logs) {
+    System.out.println(log);
+}
+```
+
+## Get a FixedInvestment log
+
+You can get a single FixedInvestment log by its id:
+
+```java
+import com.starkbank.*;
+
+FixedInvestment.Log log = FixedInvestment.Log.get("5188438454173696");
+
+System.out.println(log);
 ```
 
 ## Preview payment information before executing the payment
