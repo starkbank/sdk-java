@@ -3116,11 +3116,15 @@ the event.
 
 ```java
 import com.starkbank.*;
+import java.util.Map;
+import java.util.TreeMap;
 
 Request request = Listener.listen(); // this is the method you made to get the events posted to your webhook
 
 String content = request.content.toString();
-String signature = request.headers.get("Digital-Signature");
+Map<String, String> headers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+headers.putAll(request.headers);
+String signature = headers.get("digital-signature");
 
 Event event = Event.parse(content, signature);
 switch (event.subscription) {
