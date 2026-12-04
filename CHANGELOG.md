@@ -19,6 +19,9 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ### Removed
 - deprecated BrcodePreview.query methods
 ### Fixed
+- VerifiedTransfer.accountType is now return-only: the API rejects it as input, so the constructors no longer accept it and it is only filled from the API response
+- docstrings of Deposit.update (amount is an integer in cents and required) and Transaction.create (always throws, transactions are created only indirectly)
+- docstrings of SplitReceiver (status, created and updated describe the split receiver, not a payment) and SplitProfile (interval is required and accepts "instant"; delay default and range)
 - docstrings that drifted from the API reference (business rules, contradicted defaults and stale text) across Invoice, InvoicePullSubscription, InvoicePullRequest, Transfer, Boleto, BoletoPayment, BoletoHolmes, BrcodePayment, BrcodePreview, DynamicBrcode, Webhook, Workspace, Event, Split, DarfPayment, TaxPayment, UtilityPayment, PaymentRequest and DictKey
 - README samples for CorporateWithdrawal (invalid "description" param and inconsistent amount) and MerchantCountry query (missing Generator import), and a CorporateHolder rules array that throws at runtime
 - docstrings of Transfer (scheduled default), Boleto (receiverName and receiverTaxId), Invoice (nominalAmount), Split and InvoicePullSubscription (data by type) aligned with the API reference
