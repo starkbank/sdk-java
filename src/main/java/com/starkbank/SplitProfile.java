@@ -19,10 +19,14 @@ public final class SplitProfile extends Resource {
      * When you create a Split, the entity SplitProfile will be automatically created.
      * If you haven't created a Split yet, you can use the "put" function to create your SplitProfile.
      * <p>
+     * Parameters (required):
+     * interval [string]: frequency of the profile's transfer, no default (must be provided). Options: "instant", "day", "week" or "month"
+     * <p>
      * Parameters (optional):
-     * interval [string, default "week"]: frequency of transfer. ex: "day", "week" or "month"
-     * delay [integer]: how long the amount will stay at the workspace in milliseconds. ex: 604800
+     * delay [integer, default 0]: how long the amount will stay at the workspace before being transferred, in milliseconds. Must be between 0 and 1000000000. ex: 604800
      * tags [list of strings, default []]: list of strings for reference when searching for profiles. ex: ["tony", "stark"]
+     * <p>
+     * Attributes (return-only):
      * id [string]: unique id returned when the SplitProfile is created. ex: "5656565656565656"
      * status [string]: current SplitProfile status. ex: "created"
      * created [string]: creation datetime for the SplitProfile. ex: "2020-03-10 10:30:00.000000+00:00"
@@ -44,8 +48,8 @@ public final class SplitProfile extends Resource {
      * If you haven't created a Split yet, you can use the "put" function to create your SplitProfile.
      * <p>
      * Parameters:
-     * @param interval [string, default "week"]: frequency of transfer. ex: "day", "week" or "month"
-     * @param delay [integer]: how long the amount will stay at the workspace in milliseconds. ex: 604800
+     * @param interval [string]: frequency of the profile's transfer, no default (must be provided). Options: "instant", "day", "week" or "month"
+     * @param delay [integer, default 0]: how long the amount will stay at the workspace before being transferred, in milliseconds. Must be between 0 and 1000000000. ex: 604800
      * @param tags [list of strings, default []]: list of strings for reference when searching for profiles. ex: ["tony", "stark"]
      * @param id [string]: unique id returned when the SplitProfile is created. ex: "5656565656565656"
      * @param status [string]: current SplitProfile status. ex: "created"
@@ -69,9 +73,11 @@ public final class SplitProfile extends Resource {
      * If you haven't created a Split yet, you can use the "put" function to create your SplitProfile.
      * <p>
      * @param data map of parameters for the creation of the SplitProfile
+     * Parameters (required):
+     * interval [string]: frequency of the profile's transfer, no default (must be provided). Options: "instant", "day", "week" or "month"
+     * <p>
      * Parameters (optional):
-     * interval [string, default "week"]: frequency of transfer. ex: "day", "week" or "month"
-     * delay [integer]: how long the amount will stay at the workspace in milliseconds. ex: 604800
+     * delay [integer, default 0]: how long the amount will stay at the workspace before being transferred, in milliseconds. Must be between 0 and 1000000000. ex: 604800
      * tags [list of strings, default []]: list of strings for reference when searching for profiles. ex: ["tony", "stark"]
      * <p>
      * Attributes (return-only):

@@ -29,9 +29,9 @@ public class SplitReceiver extends Resource {
      * accountType [string]: Receiver bank account type. This parameter only has effect on Pix SplitReceivers. ex: "checking", "savings", "salary" or "payment"
      * id [string]: unique id returned when the SplitReceiver is created. ex: "5656565656565656"
      * tags [list of strings, default []]: list of strings for reference when searching for receivers. ex: ["seller/123456"]
-     * status [string]: current payment status. ex: "success" or "failed"
-     * created [string]: creation datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
-     * updated [string]: update datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
+     * status [string]: current split receiver status. ex: "created"
+     * created [string]: creation datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
+     * updated [string]: last update datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
      */
     static ClassData data = new ClassData(SplitReceiver.class, "SplitReceiver");
 
@@ -64,9 +64,9 @@ public class SplitReceiver extends Resource {
      * @param accountType [string]: Receiver bank account type. This parameter only has effect on Pix SplitReceivers. ex: "checking", "savings", "salary" or "payment"
      * @param id [string]: unique id returned when the SplitReceiver is created. ex: "5656565656565656"
      * @param tags [list of strings, default []]: list of strings for reference when searching for receivers. ex: ["seller/123456"]
-     * @param status [string]: current payment status. ex: "success" or "failed"
-     * @param created [string]: creation datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
-     * @param updated [string]: update datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
+     * @param status [string]: current split receiver status. ex: "created"
+     * @param created [string]: creation datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
+     * @param updated [string]: last update datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
      */
     public SplitReceiver(String name, String taxId, String bankCode, String branchCode, String accountNumber,
                  String accountType, String id, String[] tags, String status, String created, String updated
@@ -105,9 +105,9 @@ public class SplitReceiver extends Resource {
      * tags [list of strings, default []]: list of strings for reference when searching for receivers. ex: ["seller/123456"]
      * <p>
      * Attributes (return-only):
-     * status [string]: current payment status. ex: "success" or "failed"
-     * created [string]: creation datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
-     * updated [string]: update datetime for the payment. ex: "2020-03-10 10:30:00.000000+00:00"
+     * status [string]: current split receiver status. ex: "created"
+     * created [string]: creation datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
+     * updated [string]: last update datetime for the SplitReceiver. ex: "2020-03-10 10:30:00.000000+00:00"
      */
     public SplitReceiver(Map<String, Object> data) throws Exception {
         super(null);

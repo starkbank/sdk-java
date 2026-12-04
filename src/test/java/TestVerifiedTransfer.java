@@ -17,6 +17,7 @@ public class TestVerifiedTransfer {
 
         for (VerifiedTransfer transfer : transfers) {
             Assert.assertNotNull(transfer.id);
+            Assert.assertEquals("checking", transfer.accountType);
             Assert.assertNotNull(transfer.rules);
             Assert.assertEquals(1, transfer.rules.size());
             Transfer.Rule rule = transfer.rules.get(0);
@@ -26,6 +27,21 @@ public class TestVerifiedTransfer {
 
             Transfer retrieved = Transfer.get(transfer.id);
             Assert.assertEquals(transfer.id, retrieved.id);
+        }
+    }
+
+    @Test
+    public void testAccountTypeIsNotAcceptedAsInput() {
+        Map<String, Object> params = new HashMap<>();
+        params.put("amount", 1);
+        params.put("accountId", "5656565656565656");
+        params.put("accountType", "checking");
+
+        try {
+            new VerifiedTransfer(params);
+            Assert.fail("expected accountType to be rejected as input");
+        } catch (Exception e) {
+            Assert.assertEquals("Unknown parameters used in constructor: [accountType]", e.getMessage());
         }
     }
 
