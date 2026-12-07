@@ -20,7 +20,6 @@ public final class VerifiedTransfer extends Resource {
      * Parameters:
      * amount [long]: transfer value in cents. ex: 1234 (= R$ 12.34)
      * accountId [string]: receiver's VerifiedAccount id. ex: "5656565656565656"
-     * accountType [string]: receiver bank account type. This parameter only has effect on Pix Transfers. ex: "checking", "savings", "salary" or "payment"
      * externalId [string]: url safe string that must be unique among all your transfers. Duplicated externalIds will cause failures. By default, this parameter will block any transfer that repeats amount and receiver information on the same date. ex: "my-internal-id-123456"
      * scheduled [string]: date or datetime when the transfer will be processed. May be pushed to next business day if necessary. ex: "2020-03-11 08:00:00.000"
      * description [string]: optional description to override default description to be shown in the bank statement. ex: "Payment for service #1234"
@@ -28,6 +27,7 @@ public final class VerifiedTransfer extends Resource {
      * tags [list of strings]: list of strings for reference when searching for verified transfers. ex: ["employees", "monthly"]
      * rules [list of Transfer.Rules]: list of Transfer.Rule objects for modifying transfer behavior. ex: [Transfer.Rule(key="resendingLimit", value=5)]
      * id [string]: unique id returned when the VerifiedTransfer is created. ex: "5656565656565656"
+     * accountType [string]: receiver bank account type, copied from the VerifiedAccount. ex: "checking", "savings", "salary" or "payment"
      * fee [integer]: fee charged when the transfer is created. ex: 200 (= R$ 2.00)
      * status [string]: current verified transfer status. ex: "created", "processing", "success" or "failed"
      * transactionIds [list of strings]: ledger transaction ids linked to this transfer (if there are two, second is the chargeback). ex: ["19827356981273"]
@@ -63,7 +63,6 @@ public final class VerifiedTransfer extends Resource {
      * Parameters:
      * @param amount [long]: transfer value in cents. ex: 1234 (= R$ 12.34)
      * @param accountId [string]: receiver's VerifiedAccount id. ex: "5656565656565656"
-     * @param accountType [string]: receiver bank account type. This parameter only has effect on Pix Transfers. ex: "checking", "savings", "salary" or "payment"
      * @param externalId [string]: url safe string that must be unique among all your transfers. Duplicated externalIds will cause failures. By default, this parameter will block any transfer that repeats amount and receiver information on the same date. ex: "my-internal-id-123456"
      * @param scheduled [string]: date or datetime when the transfer will be processed. May be pushed to next business day if necessary. ex: "2020-03-11 08:00:00.000"
      * @param description [string]: optional description to override default description to be shown in the bank statement. ex: "Payment for service #1234"
@@ -78,14 +77,13 @@ public final class VerifiedTransfer extends Resource {
      * @param created [string]: creation datetime for the verified transfer. ex: "2020-03-10 10:30:00.000000+00:00"
      * @param updated [string]: update datetime for the verified transfer. ex: "2020-03-10 10:30:00.000000+00:00"
      */
-    public VerifiedTransfer(String id, long amount, String accountId, String accountType, String externalId,
+    public VerifiedTransfer(String id, long amount, String accountId, String externalId,
                     String scheduled, String description, String displayDescription, String[] tags,
                     List<Transfer.Rule> rules, Integer fee, String status, String[] transactionIds,
                     HashMap<String, Object> metadata, String created, String updated) {
         super(id);
         this.amount = amount;
         this.accountId = accountId;
-        this.accountType = accountType;
         this.externalId = externalId;
         this.scheduled = scheduled;
         this.description = description;
@@ -113,7 +111,6 @@ public final class VerifiedTransfer extends Resource {
      * accountId [string]: receiver's VerifiedAccount id. ex: "5656565656565656"
      * <p>
      * Parameters (optional):
-     * accountType [string, default "checking"]: receiver bank account type. This parameter only has effect on Pix Transfers. ex: "checking", "savings", "salary" or "payment"
      * externalId [string, default null]: url safe string that must be unique among all your transfers. Duplicated externalIds will cause failures. By default, this parameter will block any transfer that repeats amount and receiver information on the same date. ex: "my-internal-id-123456"
      * scheduled [string, default now]: date or datetime when the transfer will be processed. May be pushed to next business day if necessary. ex: "2020-03-11 08:00:00.000"
      * description [string, default null]: optional description to override default description to be shown in the bank statement. ex: "Payment for service #1234"
@@ -123,6 +120,7 @@ public final class VerifiedTransfer extends Resource {
      * <p>
      * Attributes (return-only):
      * id [string]: unique id returned when the VerifiedTransfer is created. ex: "5656565656565656"
+     * accountType [string]: receiver bank account type, copied from the VerifiedAccount. ex: "checking", "savings", "salary" or "payment"
      * fee [integer]: fee charged when the transfer is created. ex: 200 (= R$ 2.00)
      * status [string]: current verified transfer status. ex: "created", "processing", "success" or "failed"
      * transactionIds [list of strings]: ledger transaction ids linked to this transfer (if there are two, second is the chargeback). ex: ["19827356981273"]
@@ -138,7 +136,7 @@ public final class VerifiedTransfer extends Resource {
 
         this.amount = ((Number) dataCopy.remove("amount")).longValue();
         this.accountId = (String) dataCopy.remove("accountId");
-        this.accountType = (String) dataCopy.remove("accountType");
+        this.accountType = null;
         this.externalId = (String) dataCopy.remove("externalId");
         this.scheduled = (String) dataCopy.remove("scheduled");
         this.description = (String) dataCopy.remove("description");

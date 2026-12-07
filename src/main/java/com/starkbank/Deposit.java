@@ -321,7 +321,7 @@ public final class Deposit extends Resource {
      * Parameters:
      * @param id        [string]: Deposit unique id. ex: "5656565656565656"
      * @param patchData map of parameters to patch
-     *                  amount [string]: The new amount of the Deposit. If the amount = 0 the Deposit will be fully reversed
+     *                  amount [integer]: the new amount of the Deposit, in cents. Required -- pass 0 to fully reverse the Deposit.
      * <p>
      * Return:
      * @return Deposit object with updated attributes
@@ -339,7 +339,7 @@ public final class Deposit extends Resource {
      * Parameters:
      * @param id        [string]: Deposit unique id. ex: "5656565656565656"
      * @param patchData map of properties to patch
-     *                  amount [string]: The new amount of the Deposit. If the amount = 0 the Deposit will be fully reversed
+     *                  amount [integer]: the new amount of the Deposit, in cents. Required -- pass 0 to fully reverse the Deposit.
      * @param user [Organization/Project object]: Organization or Project object. Not necessary if starkbank.Settings.user was set before function call
      * <p>
      * Return:

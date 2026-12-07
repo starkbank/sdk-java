@@ -362,16 +362,16 @@ public final class Transaction extends Resource {
     /**
      * @deprecated Function deprecated since v2.24.0
      * <p>
-     * Create Transactions
-     * <p>
-     * Send a list of Transaction objects for creation in the Stark Bank API
+     * This function is deprecated since v2.24.0 and always throws an Exception.
+     * Transactions are now created only indirectly, as a side effect of other operations
+     * (such as transfer or invoice payment).
      * <p>
      * Parameters:
      * @param transactions [list of Transaction objects or HashMaps]: list of Transaction objects to be created in the API
      * <p>
      * Return:
-     * @return list of Transaction objects with updated attributes
-     * @throws Exception error in the request
+     * @return never returns normally, since the function always throws
+     * @throws Exception always, since the function is deprecated
      */
     @Deprecated
     public static List<Transaction> create(List<?> transactions) throws Exception {
@@ -381,17 +381,17 @@ public final class Transaction extends Resource {
     /**
      * @deprecated Function deprecated since v2.24.0
      * <p>
-     * Create Transactions
-     * <p>
-     * Send a list of Transaction objects for creation in the Stark Bank API
+     * This function is deprecated since v2.24.0 and always throws an Exception.
+     * Transactions are now created only indirectly, as a side effect of other operations
+     * (such as transfer or invoice payment).
      * <p>
      * Parameters:
      * @param transactions [list of Transaction objects or HashMaps]: list of Transaction objects to be created in the API
      * @param user [Organization/Project object]: Organization or Project object. Not necessary if starkbank.User.defaultUser was set before function call
      * <p>
      * Return:
-     * @return list of Transaction objects with updated attributes
-     * @throws Exception error in the request
+     * @return never returns normally, since the function always throws
+     * @throws Exception always, since the function is deprecated
      */
     @Deprecated
     @SuppressWarnings("unchecked")
