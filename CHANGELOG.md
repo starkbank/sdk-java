@@ -12,7 +12,10 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+### Changed
+- updated starkcore to v0.7.0
 ### Added
+- FixedInvestment resource with create, get, query, page, patch and position methods, FixedInvestment.Log sub-resource and FixedInvestment.Position
 - SplitProfile resource (put, get, query, page) and SplitProfile.Log (get, query, page)
 - VerifiedTransfer resource (create)
 - Deposit.Log.pdf method
