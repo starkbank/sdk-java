@@ -42,6 +42,7 @@ is as easy as sending a text message to your client!
     - [TaxPayments](#create-tax-payment): Pay taxes
     - [DarfPayments](#create-darf-payment): Pay DARFs
     - [PaymentPreviews](#preview-payment-information-before-executing-the-payment): Preview all sorts of payments
+    - [CostCenters](#create-a-costcenter): Manage the cost centers that approve your payment requests
     - [PaymentRequest](#create-payment-requests-to-be-approved-by-authorized-people-in-a-cost-center): Request a payment approval to a cost center
     - [CorporateHolders](#create-corporateholders): Manage cardholders
     - [CorporateCards](#create-corporatecards): Create virtual and/or physical cards
@@ -2002,6 +2003,112 @@ for (PaymentPreview preview : previews) {
 
 **Note**: Instead of using PaymentPreview objects, you can also pass each request element in dictionary format
 
+
+## Create a CostCenter
+
+CostCenters group your payment requests. Each one defines who can view and create requests in it,
+the approval rules every request must satisfy before it is paid and an optional policy restricting
+which payment types and receivers are allowed.
+Approving, denying and scheduling payment requests is done exclusively in our website.
+
+```java
+import com.starkbank.*;
+import java.util.Arrays;
+import java.util.HashMap;
+
+HashMap<String, Object> data = new HashMap<>();
+data.put("name", "#marketing");
+data.put("selfApproval", false);
+data.put("users", Arrays.asList(
+    new CostCenter.User("5656565656565656", "member", Arrays.asList("view", "request", "schedule"), null, null, null, null),
+    new CostCenter.User("4545454545454545", "member", Arrays.asList("view"), null, null, null, null)
+));
+data.put("rules", Arrays.asList(
+    new CostCenter.Rule("Default", 1L, 1, Arrays.asList(
+        new CostCenter.Eligible("4545454545454545", "member", null, null, null, null)
+    ))
+));
+data.put("policy", new CostCenter.Policy(
+    Arrays.asList("transfer", "brcode-payment"),
+    Arrays.asList("20.018.183/0001-80"),
+    null,
+    null
+));
+
+CostCenter center = CostCenter.create(data);
+
+System.out.println(center);
+```
+
+**Note**: At least one rule must have an amountTrigger of 1 cent, so that every request activates at least one rule.
+
+**Note**: Instead of using CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenter.Policy objects, you can also pass each element in HashMap format
+
+## Query CostCenters
+
+You can search for cost centers by name, ids or both.
+Search matches may be spread across pages, so avoid the limit parameter when searching:
+
+```java
+import com.starkbank.*;
+import com.starkbank.utils.Generator;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("search", "#marketing");
+
+Generator<CostCenter> centers = CostCenter.query(params);
+
+for (CostCenter center : centers) {
+    System.out.println(center);
+}
+```
+
+## Get a CostCenter
+
+You can get a single cost center by its id:
+
+```java
+import com.starkbank.*;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("expand", new String[]{"emailBoxes"});
+
+CostCenter center = CostCenter.get("5155165527080960", params);
+
+System.out.println(center);
+```
+
+## Update a CostCenter
+
+You can update a cost center by its id. The parameters you do not send are kept unchanged,
+but users and rules replace the whole list and a partial policy clears the restrictions it leaves out:
+
+```java
+import com.starkbank.*;
+import java.util.Arrays;
+import java.util.HashMap;
+
+HashMap<String, Object> patchData = new HashMap<>();
+patchData.put("policy", new CostCenter.Policy(Arrays.asList("transfer", "boleto-payment"), null, null, null));
+
+CostCenter center = CostCenter.update("5155165527080960", patchData);
+
+System.out.println(center);
+```
+
+## Delete a CostCenter
+
+You can delete a cost center by its id. Its pending payment requests are not canceled, so resolve them first:
+
+```java
+import com.starkbank.*;
+
+CostCenter center = CostCenter.delete("5155165527080960");
+
+System.out.println(center);
+```
 
 ## Create payment requests to be approved by authorized people in a cost center 
 
