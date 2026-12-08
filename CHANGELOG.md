@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [2.28.0] - 2026-12-07
 ### Added
 - SplitProfile resource (put, get, query, page) and SplitProfile.Log (get, query, page)
 - VerifiedTransfer resource (create)
