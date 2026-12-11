@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+### Added
+- PublicKey resource with query and page methods
 
 ## [2.28.0] - 2026-12-07
 ### Added

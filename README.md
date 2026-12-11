@@ -31,6 +31,7 @@ is as easy as sending a text message to your client!
     - [Transfers](#create-transfers): Wire transfers (TED and manual Pix)
     - [DictKeys](#get-dict-key): Pix Key queries to use with Transfers
     - [Institutions](#query-bacen-institutions): Instutitions recognized by the Central Bank
+    - [PublicKeys](#query-stark-bank-public-keys): Public keys used by Stark Bank to sign its responses
     - [Invoices](#create-invoices): Reconciled receivables (dynamic Pix QR Codes)
     - [DynamicBrcode](#create-dynamicbrcodes): Simplified reconciled receivables (dynamic Pix QR Codes)
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, manual Pix, etc)
@@ -625,6 +626,21 @@ Generator<Institution> institutions = Institution.query(params);
 
 for (Institution institution : institutions) {
     System.out.println(institution);
+}
+ ```
+
+## Query Stark Bank public keys
+
+You can query the public keys Stark Bank uses to sign its responses, such as webhook messages. The most recent key is the one currently in use.
+
+ ```java
+import com.starkbank.*;
+import com.starkbank.utils.Generator;
+
+Generator<PublicKey> publicKeys = PublicKey.query();
+
+for (PublicKey publicKey : publicKeys) {
+    System.out.println(publicKey);
 }
  ```
 
