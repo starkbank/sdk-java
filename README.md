@@ -37,6 +37,8 @@ is as easy as sending a text message to your client!
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, manual Pix, etc)
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
+    - [BoletoCustomers](#query-boleto-customers): Payers of your boletos
+    - [BoletoLinks](#create-a-boleto-link): Payer page with every boleto of one payer
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
     - [BoletoPayments](#pay-a-boleto): Pay Boletos
     - [UtilityPayments](#create-utility-payments): Pay Utility bills (water, light, etc.)
@@ -1313,6 +1315,51 @@ import com.starkbank.*;
 log = BoletoHolmes.Log.get("5350990148534272")
 
 System.out.println(log);
+```
+
+## Query boleto customers
+
+The BoletoCustomer is the payer of your boletos, one per tax ID in your workspace. You can search for customers by tax ID or tags.
+
+```java
+import com.starkbank.*;
+import java.util.HashMap;
+
+HashMap<String, Object> params = new HashMap<>();
+params.put("taxId", "012.345.678-90");
+params.put("limit", 10);
+
+Generator<BoletoCustomer> customers = BoletoCustomer.query(params);
+
+for (BoletoCustomer customer : customers) {
+    System.out.println(customer);
+}
+```
+
+## Get a boleto customer
+
+To get a single customer by its id, run:
+
+```java
+import com.starkbank.*;
+
+BoletoCustomer customer = BoletoCustomer.get("5656565656565656");
+
+System.out.println(customer);
+```
+
+## Create a boleto link
+
+The BoletoLink is the payer page that shows every boleto of one customer. Pass the customer id and, optionally, the payer emails
+to send the link to. The link never expires and cannot be revoked, so send it only to the payer.
+Creating the link again for the same customer returns the same id and url.
+
+```java
+import com.starkbank.*;
+
+BoletoLink link = BoletoLink.create("5656565656565656");
+
+System.out.println(link.url);
 ```
 
 ## Pay a BR Code
