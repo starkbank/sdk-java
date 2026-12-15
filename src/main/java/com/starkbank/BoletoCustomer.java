@@ -17,8 +17,8 @@ public final class BoletoCustomer extends Resource {
     /**
      * BoletoCustomer object
      * <p>
-     * The BoletoCustomer is the payer of your boletos, one per tax ID in the workspace. Each new boleto
-     * for the same tax ID updates the name and address of its BoletoCustomer.
+     * The BoletoCustomer is the payer of your boletos. A BoletoCustomer is created with the first boleto issued
+     * to a tax ID and updated with the name and address of the next boletos issued to it.
      * Use its id to create a BoletoLink, the payer page that shows every boleto of that payer.
      * <p>
      * Attributes (return-only):
@@ -29,6 +29,7 @@ public final class BoletoCustomer extends Resource {
      * phone [string]: payer phone, null when unknown. ex: "+5511999999999"
      * tags [list of strings]: list of strings for tagging. ex: ["tony", "stark"]
      * address [map of strings]: payer address with the keys streetLine1, streetLine2, district, city, zipCode and stateCode
+     * chargeCount [map of integers]: number of boletos of this customer. Keys: "pending" and "overdue". ex: {"pending": 2, "overdue": 1}
      */
     static ClassData data = new ClassData(BoletoCustomer.class, "BoletoCustomer");
 
@@ -38,6 +39,7 @@ public final class BoletoCustomer extends Resource {
     public String phone;
     public String[] tags;
     public Map<String, String> address;
+    public Map<String, Integer> chargeCount;
 
     /**
      * BoletoCustomer object
@@ -50,8 +52,9 @@ public final class BoletoCustomer extends Resource {
      * @param phone [string]: payer phone, null when unknown. ex: "+5511999999999"
      * @param tags [list of strings]: list of strings for tagging. ex: ["tony", "stark"]
      * @param address [map of strings]: payer address with the keys streetLine1, streetLine2, district, city, zipCode and stateCode
+     * @param chargeCount [map of integers]: number of boletos of this customer. Keys: "pending" and "overdue". ex: {"pending": 2, "overdue": 1}
      */
-    public BoletoCustomer(String id, String name, String taxId, String email, String phone, String[] tags, Map<String, String> address) {
+    public BoletoCustomer(String id, String name, String taxId, String email, String phone, String[] tags, Map<String, String> address, Map<String, Integer> chargeCount) {
         super(id);
         this.name = name;
         this.taxId = taxId;
@@ -59,6 +62,7 @@ public final class BoletoCustomer extends Resource {
         this.phone = phone;
         this.tags = tags;
         this.address = address;
+        this.chargeCount = chargeCount;
     }
 
     /**

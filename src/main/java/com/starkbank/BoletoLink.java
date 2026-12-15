@@ -18,8 +18,8 @@ public final class BoletoLink extends Resource {
      * Creating the link again for the same customer returns the same id and url.
      * <p>
      * Attributes (return-only):
-     * id [string]: unique id of the link. ex: "0123456789abcdef0123456789abcdef"
-     * url [string]: payer page url. ex: "https://boleto.starkbank.com/boletolink/0123456789abcdef0123456789abcdef"
+     * id [string]: unique id of the link. ex: "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+     * url [string]: payer page url. ex: "https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9"
      */
     static ClassData data = new ClassData(BoletoLink.class, "BoletoLink");
 
@@ -29,8 +29,8 @@ public final class BoletoLink extends Resource {
      * BoletoLink object
      * <p>
      * Attributes (return-only):
-     * @param id [string]: unique id of the link. ex: "0123456789abcdef0123456789abcdef"
-     * @param url [string]: payer page url. ex: "https://boleto.starkbank.com/boletolink/0123456789abcdef0123456789abcdef"
+     * @param id [string]: unique id of the link. ex: "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+     * @param url [string]: payer page url. ex: "https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9"
      */
     public BoletoLink(String id, String url) {
         super(id);

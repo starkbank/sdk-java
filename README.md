@@ -1319,7 +1319,7 @@ System.out.println(log);
 
 ## Query boleto customers
 
-The BoletoCustomer is the payer of your boletos, one per tax ID in your workspace. You can search for customers by tax ID or tags.
+The BoletoCustomer is the payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID and updated with the name and address of the next boletos issued to it. You can search for customers by tax ID or tags.
 
 ```java
 import com.starkbank.*;
