@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+### Fixed
+- no-args constructors in MerchantCard, MerchantInstallment, MerchantPurchase, MerchantSession (and their Log resources), MerchantSession.Purchase, MerchantSession.AllowedInstallment, Split.Log, SplitReceiver.Log, Invoice.Rule, CorporateHolder.Permission, BoletoCustomer, BoletoLink and PublicKey, so parsing them no longer depends on sun.misc.Unsafe, which some application servers block
 
 ## [2.29.0] - 2026-12-15
 ### Added

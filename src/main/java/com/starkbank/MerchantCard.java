@@ -54,6 +54,10 @@ public class MerchantCard extends Resource {
         this.updated = updated;
     }
 
+    public MerchantCard() {
+        super(null);
+    }
+
     /**
      * Retrieve MerchantCards
      * <p>
@@ -281,6 +285,10 @@ public class MerchantCard extends Resource {
             this.type = type;
             this.errors = errors;
             this.card = card;
+        }
+
+        public Log() {
+            super(null);
         }
 
 
