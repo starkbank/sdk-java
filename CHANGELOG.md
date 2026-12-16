@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [2.29.0] - 2026-12-15
 ### Added
 - PublicKey resource with query and page methods
 - BoletoCustomer resource
