@@ -37,6 +37,10 @@ public final class BoletoLink extends Resource {
         this.url = url;
     }
 
+    public BoletoLink() {
+        super(null);
+    }
+
     /**
      * Create a BoletoLink
      * <p>

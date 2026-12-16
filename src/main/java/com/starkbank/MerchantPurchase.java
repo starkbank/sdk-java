@@ -122,6 +122,10 @@ public class MerchantPurchase extends Resource {
         }
     }
 
+    public MerchantPurchase() {
+        super(null);
+    }
+
     /**
      * Create a MerchantPurchase
      * <p>
@@ -494,6 +498,10 @@ public class MerchantPurchase extends Resource {
             this.type = type;
             this.errors = errors;
             this.purchase = purchase;
+        }
+
+        public Log() {
+            super(null);
         }
 
 

@@ -427,6 +427,10 @@ public class SplitReceiver extends Resource {
             this.receiver = receiver;
         }
 
+        public Log() {
+            super(null);
+        }
+
         /**
          * Retrieve a specific SplitReceiver Log
          * <p>

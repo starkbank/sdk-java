@@ -42,6 +42,9 @@ public class PublicKey extends SubResource {
         this.created = created;
     }
 
+    public PublicKey() {
+    }
+
     /**
      * Retrieve PublicKeys
      * <p>

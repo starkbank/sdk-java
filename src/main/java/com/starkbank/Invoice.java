@@ -1161,5 +1161,8 @@ public final class Invoice extends Resource {
                 throw new Exception("Unknown parameters used in constructor: [" + String.join(", ", dataCopy.keySet()) + "]");
             }
         }
+
+        public Rule() {
+        }
     }
 }

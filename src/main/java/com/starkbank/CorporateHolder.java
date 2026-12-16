@@ -870,5 +870,8 @@ public final class CorporateHolder extends Resource {
                 throw new Exception("Unknown parameters used in constructor: [" + String.join(", ", dataCopy.keySet()) + "]");
             }
         }
+
+        public Permission() {
+        }
     }
 }

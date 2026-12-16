@@ -357,6 +357,10 @@ public class Split extends Resource {
             this.split = split;
         }
 
+        public Log() {
+            super(null);
+        }
+
         /**
          * Retrieve a specific Split Log
          * <p>

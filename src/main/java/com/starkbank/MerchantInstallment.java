@@ -61,6 +61,10 @@ public class MerchantInstallment extends Resource {
         this.updated = updated;
     }
 
+    public MerchantInstallment() {
+        super(null);
+    }
+
     /**
      * Retrieve MerchantInstallments
      * <p>
@@ -292,6 +296,10 @@ public class MerchantInstallment extends Resource {
             this.type = type;
             this.errors = errors;
             this.installment = merchantInstallment;
+        }
+
+        public Log() {
+            super(null);
         }
 
 

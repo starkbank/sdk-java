@@ -65,6 +65,10 @@ public final class BoletoCustomer extends Resource {
         this.chargeCount = chargeCount;
     }
 
+    public BoletoCustomer() {
+        super(null);
+    }
+
     /**
      * Retrieve a specific BoletoCustomer
      * <p>

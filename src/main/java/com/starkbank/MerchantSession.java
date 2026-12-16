@@ -76,6 +76,10 @@ public class MerchantSession extends Resource {
         }
     }
 
+    public MerchantSession() {
+        super(null);
+    }
+
 
     private List<AllowedInstallment> parseAllowedInstallments(List<Object> allowedInstallments) {
         if (allowedInstallments == null)
@@ -362,6 +366,9 @@ public class MerchantSession extends Resource {
             this.totalAmount = totalAmount;
             this.count = count;
         }
+
+        public AllowedInstallment() {
+        }
     }
 
     public final static class Purchase extends Resource {
@@ -459,6 +466,10 @@ public class MerchantSession extends Resource {
             }
         }
 
+        public Purchase() {
+            super(null);
+        }
+
     }
 
     public final static class Log extends Resource {
@@ -490,6 +501,10 @@ public class MerchantSession extends Resource {
             this.type = type;
             this.errors = errors;
             this.session = session;
+        }
+
+        public Log() {
+            super(null);
         }
 
         /**
