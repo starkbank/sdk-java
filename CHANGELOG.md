@@ -54,6 +54,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 ## [2.26.0] - 2026-08-26
 ### Changed
+- Event.parse now returns MerchantPurchaseEvent, MerchantSessionEvent, MerchantCardEvent and MerchantInstallmentEvent for merchant-purchase, merchant-session, merchant-card and merchant-installment subscriptions, which were returned as UnknownEvent before. Casting these events to Event.UnknownEvent now throws ClassCastException
 - updated starkbank-ecdsa to v2.0.0
 - updated starkcore to v0.5.0
 ### Added
