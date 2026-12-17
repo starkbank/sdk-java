@@ -1,6 +1,7 @@
 package com.starkbank.utils;
 
 import com.starkbank.Event;
+import com.starkbank.Invoice;
 import com.starkbank.PaymentRequest;
 import com.starkbank.Transfer;
 import com.starkbank.error.ErrorElement;
@@ -18,6 +19,7 @@ public class GsonAdapters {
         GsonEvent.registerTypeAdapter(Event.class, new Event.Deserializer());
         GsonEvent.registerTypeAdapter(PaymentRequest.class, new PaymentRequest.Deserializer());
         GsonEvent.registerTypeAdapter(Transfer.Rule.class, new Transfer.Rule.Deserializer());
+        GsonEvent.registerTypeAdapter(Invoice.Rule.class, new Invoice.Rule.Deserializer());
         initialized = true;
     }
 }

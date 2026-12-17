@@ -12,6 +12,10 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+### Changed
+- Invoice.Rule.value type from String[] to Object, holding a String[] or a String
+### Fixed
+- Invoice and Event parsing when an Invoice.Rule value is a single string, as in the brcodeType rule of the first installment Invoice of a qrcodeAndPayment InvoicePullSubscription
 
 ## [2.30.0] - 2026-12-16
 ### Fixed
