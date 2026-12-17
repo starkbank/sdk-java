@@ -4,6 +4,13 @@ import com.starkbank.utils.Generator;
 import com.starkbank.utils.Resource;
 import com.starkcore.utils.SubResource;
 import com.starkbank.utils.Rest;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import java.lang.reflect.Type;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -1120,11 +1127,14 @@ public final class Invoice extends Resource {
      * Parameters:
      * key [string]: Rule to be customized, describes what Invoice behavior will be altered. ex: "allowedTaxIds"
      * value [list of string]: Value of the rule. ex: ["012.345.678-90", "45.059.493/0001-73"]
+     * <p>
+     * Attributes (return-only):
+     * value [String or String[]]: rules set by Stark Bank, such as "brcodeType" on the first installment Invoice of a Pix Automatico subscription, return a single string. ex: "qrcodeAndPayment"
      *
      */
     public final static class Rule extends SubResource{
         public String key;
-        public String[] value;
+        public Object value;
 
 
         /**
@@ -1163,6 +1173,32 @@ public final class Invoice extends Resource {
         }
 
         public Rule() {
+        }
+
+        public static class Deserializer implements JsonDeserializer<Rule> {
+            @Override
+            public Rule deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
+                JsonObject jsonObject = json.getAsJsonObject();
+                Rule rule = new Rule();
+                rule.key = jsonObject.has("key") ? jsonObject.get("key").getAsString() : null;
+                rule.value = parseValue(jsonObject.get("value"));
+                return rule;
+            }
+
+            private static Object parseValue(JsonElement value) {
+                if (value == null || value.isJsonNull()) {
+                    return null;
+                }
+                if (!value.isJsonArray()) {
+                    return value.getAsString();
+                }
+                JsonArray array = value.getAsJsonArray();
+                String[] parsed = new String[array.size()];
+                for (int i = 0; i < array.size(); i++) {
+                    parsed[i] = array.get(i).getAsString();
+                }
+                return parsed;
+            }
         }
     }
 }
