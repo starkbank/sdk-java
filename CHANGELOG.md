@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [2.31.0] - 2026-12-17
 ### Changed
 - Invoice.Rule.value type from String[] to Object, holding a String[] or a String
 ### Fixed
