@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [2.32.0] - 2026-12-18
 ### Changed
 - starkcore to v0.9.0, which uses starkbank-ecdsa v3.0.0 (P-256 and P-384 support, hedged RFC 6979 nonces and low-S signatures)
 - starkbank-ecdsa to v3.0.0
