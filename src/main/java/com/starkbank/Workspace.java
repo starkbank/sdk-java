@@ -343,14 +343,14 @@ public final class Workspace extends Resource {
      * username [string]: Simplified name to define the workspace URL. This name must be unique across all Stark Bank Workspaces. ex: "starkbankworkspace"
      * name [string]: Full name that identifies the Workspace. This name will appear when people access the Workspace on our platform, for example. ex: "Stark Bank Workspace"
      * allowedTaxIds [list of strings]: list of tax IDs that will be allowed to send Deposits to this Workspace. If null, all organizations in the same project are allowed. ex: ["012.345.678-90", "20.018.183/0001-80"]
-     * @param user [Organization object]: Organization object. Not necessary if starkbank.User.defaultUser was set before function call
+     * @param user [Organization/ApiClient object]: Organization or ApiClient object. Not necessary if starkbank.User.defaultUser was set before function call
      * <p>
      * Return:
      * @return Workspace object with updated attributes
      * @throws Exception error in the request
      */
     @SuppressWarnings("unchecked")
-    public static Workspace create(Map<String, Object> workspaceData, Organization user) throws Exception {
+    public static Workspace create(Map<String, Object> workspaceData, User user) throws Exception {
         String username = (String) workspaceData.get("username");
         String name = (String) workspaceData.get("name");
         List<String> allowedTaxIds = (List<String>) workspaceData.get("allowedTaxIds");
