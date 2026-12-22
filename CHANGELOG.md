@@ -14,6 +14,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ## [Unreleased]
 ### Added
 - CostCenter resource with create, get, query, page, update and delete methods, and CostCenter.User, CostCenter.Rule, CostCenter.Eligible and CostCenter.Policy sub-resources
+- ApiClient user
 
 ## [2.32.0] - 2026-12-18
 ### Changed
