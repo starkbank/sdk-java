@@ -84,6 +84,19 @@ public final class Rest {
         return parsed;
     }
 
+    public static <T extends SubResource> List<T> patchMulti(SubResource.ClassData resource, List<?> entities, User user) throws Exception {
+        return com.starkcore.utils.Rest.patchMulti(
+                sdkVersion,
+                host,
+                apiVersion,
+                user,
+                resource,
+                entities,
+                language,
+                timeout
+        );
+    }
+
     public static <T extends SubResource> T postSubResource(Resource.ClassData resource, String id, SubResource.ClassData subResource, User user, SubResource entity) throws Exception {
         return com.starkcore.utils.Rest.postSubResource(
                 sdkVersion,
